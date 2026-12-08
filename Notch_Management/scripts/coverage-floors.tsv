@@ -1,0 +1,70 @@
+# 커버리지 하한선. CI가 이 값 미만으로 떨어지면 실패한다.
+#
+# 목적은 목표치가 아니라 **후퇴 차단**이다. 감사(2026-07-30)와 그 직후를
+# 비교했을 때 RestoreViewModel이 5.36% → 0.00%로 조용히 떨어졌는데, 이를
+# 알아차린 수단이 없었다. 이 표는 그 종류의 회귀를 기계적으로 막는다.
+#
+# 값은 측정된 현재치에서 안전 여유 0.5%p를 뺀 값이다. 커버리지를 올릴 때
+# 이 표도 함께 올린다 — 올리지 않으면 게이트가 느슨해진 채로 남는다.
+#
+# 형식: <경로 접미사>	<최소 %>
+# 주석(#)과 빈 줄은 무시된다.
+
+# ── 총합 ──────────────────────────────────────────────────────────────
+# 특수 키. 앱 타깃 전체 커버리지.
+TOTAL	22.8
+
+# ── 부작용이 되돌릴 수 없는 경로 (감사 위험 1·3순위) ──────────────────
+# 사용자의 실제 창 배치를 바꾸거나 시스템을 종료하는 코드.
+# 감사 Short Term 3의 목표는 70%다. 현재치는 그 목표와의 거리를 보여준다.
+# AutomationEngine·SystemControlManager는 부작용을 경계 프로토콜 뒤로 분리하면서
+# 0.00%에서 목표를 넘겼다. 조율 로직만 남았으므로 결정론적으로 검증된다.
+Managers/WindowPositioningService.swift	97.4
+Managers/RestoreEngine.swift	98.0
+Managers/RestoreViewModel.swift	94.6
+Managers/AutomationEngine.swift	97.4
+Managers/SystemControlManager.swift	98.0
+Managers/AppReadinessDetector.swift	99.5
+Managers/AccessibilityWindowResolver.swift	99.5
+
+# 위 두 파일에서 분리해 나온 실제 시스템 구현. 낮은 것이 정상이다 —
+# NSWorkspace 실행·forceTerminate·osascript는 테스트에서 실행할 수 없다.
+# 여기 하한선의 목적은 목표치가 아니라, 검증된 얇은 층(가드 절)이 사라지지 않게
+# 붙잡는 것이다. 이 값이 떨어지면 부작용 코드가 경계를 넘어 되돌아온 것이다.
+Managers/WorkflowStepPerformer.swift	20.6
+Managers/SystemControlBoundaries.swift	11.6
+
+# WindowBoundaries는 전부 ApplicationServices 직접 호출이라 테스트 모드에서 한 줄도
+# 실행되지 않는다. 0.0은 방치가 아니라 "이 파일에는 판단이 없어야 한다"는 선언이다 —
+# 값이 올라간다면 검증 가능한 로직이 경계 뒤로 새어 들어간 것이므로 되돌려야 한다.
+Managers/WindowBoundaries.swift	0.0
+Managers/AXAttributeBoundaries.swift	0.0
+Managers/RestoreBoundaries.swift	13.9
+Managers/RestoreViewModelBoundaries.swift	24.5
+Managers/ReadinessBoundaries.swift	49.5
+
+# ── 도메인 코어 (이미 잘 검증된 영역 — 후퇴 방지가 주 목적) ───────────
+# DisplayPreparation은 감사 시점 98.23%였으나 실측 91.15%로 떨어져 있다.
+# 파일이 커지면서 새 분기가 검증 없이 들어왔다는 신호다. 하한선은 실측치
+# 기준으로 잡되, 회복 대상으로 남겨둔다.
+Models/RestorePlan.swift	99.0
+Models/WorkspaceSnapshot.swift	99.0
+Models/DisplaySignature.swift	99.0
+Managers/DisplayMapper.swift	91.0
+Managers/DisplayPreparation.swift	90.6
+Managers/CommandDispatcher.swift	99.0
+Notch_ManagementCore/FileStore.swift	88.0
+# Agent Interop — 외부 에이전트가 이 앱의 컨텍스트를 읽고 산출물을 남기는 경로.
+# 도구가 무엇을 광고하고 무엇을 거부하는지가 곧 보안 경계다.
+Notch_ManagementCore/AgentInterop/ContextReadTools.swift	99.5
+Notch_ManagementCore/AgentInterop/HandoffTools.swift	98.5
+Notch_ManagementCore/LaunchPolicy.swift	99.0
+Managers/ScreenshotThumbnailCache.swift	87.0
+
+# ── 그 외 감시 대상 ───────────────────────────────────────────────────
+Managers/DisplayPreparationEngine.swift	24.5
+Managers/SnapshotManager.swift	35.0
+Managers/ScreenshotStore.swift	14.0
+Managers/AudioTriggerService.swift	11.8
+Managers/SpeechRecognitionService.swift	13.8
+Controllers/NotchWindowController.swift	32.3

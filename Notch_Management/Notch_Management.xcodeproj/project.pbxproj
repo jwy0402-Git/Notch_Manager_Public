@@ -1,0 +1,717 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C7B30000000000000000B301 /* RELEASES.md in Resources */ = {isa = PBXBuildFile; fileRef = C7B30000000000000000B302 /* RELEASES.md */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C77596772F8B80B50007657E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C775965F2F8B80B40007657E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C77596662F8B80B40007657E;
+			remoteInfo = Notch_Management;
+		};
+		C77596812F8B80B50007657E /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C775965F2F8B80B40007657E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C77596662F8B80B40007657E;
+			remoteInfo = Notch_Management;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C77596672F8B80B40007657E /* Notch_Management.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Notch_Management.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C77596762F8B80B50007657E /* Notch_ManagementTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Notch_ManagementTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C77596802F8B80B50007657E /* Notch_ManagementUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Notch_ManagementUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7A0000000000000000000A4 /* Notch_ManagementCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Notch_ManagementCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C7B30000000000000000B302 /* RELEASES.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = RELEASES.md; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		C77596692F8B80B40007657E /* Notch_Management */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Notch_Management;
+			sourceTree = "<group>";
+		};
+		C77596792F8B80B50007657E /* Notch_ManagementTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Notch_ManagementTests;
+			sourceTree = "<group>";
+		};
+		C77596832F8B80B50007657E /* Notch_ManagementUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Notch_ManagementUITests;
+			sourceTree = "<group>";
+		};
+		C7A0000000000000000000A1 /* Notch_ManagementCore */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Notch_ManagementCore;
+			sourceTree = "<group>";
+		};
+		C7A0000000000000000000A2 /* Notch_ManagementCoreTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Notch_ManagementCoreTests;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C77596642F8B80B40007657E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C77596732F8B80B50007657E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C775967D2F8B80B50007657E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7A0000000000000000000A6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C775965E2F8B80B40007657E = {
+			isa = PBXGroup;
+			children = (
+				C77596692F8B80B40007657E /* Notch_Management */,
+				C7A0000000000000000000A1 /* Notch_ManagementCore */,
+				C77596792F8B80B50007657E /* Notch_ManagementTests */,
+				C7A0000000000000000000A2 /* Notch_ManagementCoreTests */,
+				C77596832F8B80B50007657E /* Notch_ManagementUITests */,
+				C7B30000000000000000B302 /* RELEASES.md */,
+				C77596682F8B80B40007657E /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C77596682F8B80B40007657E /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C77596672F8B80B40007657E /* Notch_Management.app */,
+				C77596762F8B80B50007657E /* Notch_ManagementTests.xctest */,
+				C7A0000000000000000000A4 /* Notch_ManagementCoreTests.xctest */,
+				C77596802F8B80B50007657E /* Notch_ManagementUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C77596662F8B80B40007657E /* Notch_Management */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C775968A2F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_Management" */;
+			buildPhases = (
+				C77596632F8B80B40007657E /* Sources */,
+				C77596642F8B80B40007657E /* Frameworks */,
+				C77596652F8B80B40007657E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C77596692F8B80B40007657E /* Notch_Management */,
+				C7A0000000000000000000A1 /* Notch_ManagementCore */,
+			);
+			name = Notch_Management;
+			packageProductDependencies = (
+			);
+			productName = Notch_Management;
+			productReference = C77596672F8B80B40007657E /* Notch_Management.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C77596752F8B80B50007657E /* Notch_ManagementTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C775968D2F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_ManagementTests" */;
+			buildPhases = (
+				C77596722F8B80B50007657E /* Sources */,
+				C77596732F8B80B50007657E /* Frameworks */,
+				C77596742F8B80B50007657E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C77596782F8B80B50007657E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C77596792F8B80B50007657E /* Notch_ManagementTests */,
+			);
+			name = Notch_ManagementTests;
+			packageProductDependencies = (
+			);
+			productName = Notch_ManagementTests;
+			productReference = C77596762F8B80B50007657E /* Notch_ManagementTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		C775967F2F8B80B50007657E /* Notch_ManagementUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C77596902F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_ManagementUITests" */;
+			buildPhases = (
+				C775967C2F8B80B50007657E /* Sources */,
+				C775967D2F8B80B50007657E /* Frameworks */,
+				C775967E2F8B80B50007657E /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C77596822F8B80B50007657E /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				C77596832F8B80B50007657E /* Notch_ManagementUITests */,
+			);
+			name = Notch_ManagementUITests;
+			packageProductDependencies = (
+			);
+			productName = Notch_ManagementUITests;
+			productReference = C77596802F8B80B50007657E /* Notch_ManagementUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		C7A0000000000000000000A3 /* Notch_ManagementCoreTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C7A0000000000000000000A8 /* Build configuration list for PBXNativeTarget "Notch_ManagementCoreTests" */;
+			buildPhases = (
+				C7A0000000000000000000A5 /* Sources */,
+				C7A0000000000000000000A6 /* Frameworks */,
+				C7A0000000000000000000A7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				C7A0000000000000000000A1 /* Notch_ManagementCore */,
+				C7A0000000000000000000A2 /* Notch_ManagementCoreTests */,
+			);
+			name = Notch_ManagementCoreTests;
+			packageProductDependencies = (
+			);
+			productName = Notch_ManagementCoreTests;
+			productReference = C7A0000000000000000000A4 /* Notch_ManagementCoreTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C775965F2F8B80B40007657E /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2640;
+				LastUpgradeCheck = 2640;
+				TargetAttributes = {
+					C77596662F8B80B40007657E = {
+						CreatedOnToolsVersion = 26.4;
+						LastSwiftMigration = 2640;
+					};
+					C77596752F8B80B50007657E = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = C77596662F8B80B40007657E;
+					};
+					C775967F2F8B80B50007657E = {
+						CreatedOnToolsVersion = 26.4;
+						TestTargetID = C77596662F8B80B40007657E;
+					};
+					C7A0000000000000000000A3 = {
+						CreatedOnToolsVersion = 26.4;
+					};
+				};
+			};
+			buildConfigurationList = C77596622F8B80B40007657E /* Build configuration list for PBXProject "Notch_Management" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C775965E2F8B80B40007657E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = C77596682F8B80B40007657E /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C77596662F8B80B40007657E /* Notch_Management */,
+				C77596752F8B80B50007657E /* Notch_ManagementTests */,
+				C7A0000000000000000000A3 /* Notch_ManagementCoreTests */,
+				C775967F2F8B80B50007657E /* Notch_ManagementUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C77596652F8B80B40007657E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C7B30000000000000000B301 /* RELEASES.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C77596742F8B80B50007657E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C775967E2F8B80B50007657E /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7A0000000000000000000A7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C77596632F8B80B40007657E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C77596722F8B80B50007657E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C775967C2F8B80B50007657E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C7A0000000000000000000A5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C77596782F8B80B50007657E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C77596662F8B80B40007657E /* Notch_Management */;
+			targetProxy = C77596772F8B80B50007657E /* PBXContainerItemProxy */;
+		};
+		C77596822F8B80B50007657E /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C77596662F8B80B40007657E /* Notch_Management */;
+			targetProxy = C77596812F8B80B50007657E /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		C77596882F8B80B50007657E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		C77596892F8B80B50007657E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		C775968B2F8B80B50007657E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Notch_Management/Notch_Management.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Notch_Management-Services.plist";
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "NotchIsland 미러 기능을 사용하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "날씨 및 계절 정보를 표시하기 위해 위치 정보가 필요합니다.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "같은 Wi-Fi의 Galaxy와 파일을 주고받기 위해(NotchBridge) 로컬 네트워크에 접근합니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "박수 감지 및 AI 음성 커맨드 기능을 위해 마이크 접근이 필요합니다.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "음성 명령과 호출어 인식을 위해 음성 인식 권한이 필요합니다.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-Management";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Notch_Management/Notch_Management-Bridging-Header.h";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C775968C2F8B80B50007657E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_ENTITLEMENTS = Notch_Management/Notch_Management.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_APP_SANDBOX = NO;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "Notch_Management-Services.plist";
+				INFOPLIST_KEY_LSUIElement = NO;
+				INFOPLIST_KEY_NSCameraUsageDescription = "NotchIsland 미러 기능을 사용하기 위해 카메라 접근이 필요합니다.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "날씨 및 계절 정보를 표시하기 위해 위치 정보가 필요합니다.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "같은 Wi-Fi의 Galaxy와 파일을 주고받기 위해(NotchBridge) 로컬 네트워크에 접근합니다.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "박수 감지 및 AI 음성 커맨드 기능을 위해 마이크 접근이 필요합니다.";
+				INFOPLIST_KEY_NSSpeechRecognitionUsageDescription = "음성 명령과 호출어 인식을 위해 음성 인식 권한이 필요합니다.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-Management";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OBJC_BRIDGING_HEADER = "Notch_Management/Notch_Management-Bridging-Header.h";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		C775968E2F8B80B50007657E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notch_Management.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Notch_Management";
+			};
+			name = Debug;
+		};
+		C775968F2F8B80B50007657E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Notch_Management.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Notch_Management";
+			};
+			name = Release;
+		};
+		C77596912F8B80B50007657E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = Notch_Management;
+			};
+			name = Debug;
+		};
+		C77596922F8B80B50007657E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TEST_TARGET_NAME = Notch_Management;
+			};
+			name = Release;
+		};
+		C7A0000000000000000000A9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementCoreTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		C7A0000000000000000000AA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = "";
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 12.3;
+				MARKETING_VERSION = 0.1.4;
+				PRODUCT_BUNDLE_IDENTIFIER = "NTS.Notch-ManagementCoreTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C77596622F8B80B40007657E /* Build configuration list for PBXProject "Notch_Management" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C77596882F8B80B50007657E /* Debug */,
+				C77596892F8B80B50007657E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C775968A2F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_Management" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C775968B2F8B80B50007657E /* Debug */,
+				C775968C2F8B80B50007657E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C775968D2F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_ManagementTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C775968E2F8B80B50007657E /* Debug */,
+				C775968F2F8B80B50007657E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C77596902F8B80B50007657E /* Build configuration list for PBXNativeTarget "Notch_ManagementUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C77596912F8B80B50007657E /* Debug */,
+				C77596922F8B80B50007657E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C7A0000000000000000000A8 /* Build configuration list for PBXNativeTarget "Notch_ManagementCoreTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C7A0000000000000000000A9 /* Debug */,
+				C7A0000000000000000000AA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C775965F2F8B80B40007657E /* Project object */;
+}

@@ -1,0 +1,16 @@
+Notch Manager.app/
+
+# 커버리지 프로파일 산출물 — 빌드마다 재생성된다.
+*.profraw
+*.profdata
+
+# 로컬 스냅샷 백업. 리포지토리가 아니라 디스크에 남긴다.
+_backups/
+
+# Xcode 사용자별 상태. 공유 스킴(xcshareddata)만 추적한다.
+xcuserdata/
+*.xcuserstate
+
+# 빌드 산출물
+DerivedData/
+build/

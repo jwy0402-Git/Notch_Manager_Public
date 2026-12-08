@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- USB 직접 연결(v0.1.3 B12): Mac·PC의 NotchBridge가 케이블로 이 폰을 액세서리 모드로 바꿀 때 알리는 식별 문자열.
+     호스트 쪽 문자열(Mac BridgeUSBHost · Windows)과 정확히 같아야 이 앱이 열린다. -->
+<resources>
+    <usb-accessory manufacturer="NixusLab" model="NotchBridge" version="1" />
+</resources>

@@ -1,0 +1,43 @@
+# notchbridge-relay — Signaling(wss) + STUN/TURN(UDP). setup-relay.sh가 /etc/systemd/system/에 설치한다.
+# 비밀(NB_TURN_SECRET, NB_ACCESS_KEY)과 공인 IP는 /etc/notchbridge-relay/relay.env(0600, root)에서 읽는다.
+[Unit]
+Description=NotchBridge relay (signaling + TURN)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=nbrelay
+Group=nbrelay
+EnvironmentFile=/etc/notchbridge-relay/relay.env
+ExecStart=/usr/local/bin/notchbridge-relay \
+  --signal 0.0.0.0:${NB_SIGNAL_PORT} \
+  --tls-cert /etc/notchbridge-relay/tls/cert.pem --tls-key /etc/notchbridge-relay/tls/key.pem \
+  --turn 0.0.0.0:3478 --public-ip ${NB_PUBLIC_IP} --relay-ports ${NB_RELAY_PORTS}
+# 서버는 상태를 디스크에 남기지 않는다(재시작하면 room·등록 코드가 비워지고 기기들이 다시 접속한다).
+KillSignal=SIGINT
+Restart=on-failure
+RestartSec=5
+Environment=RUST_LOG=info
+
+# 권한 최소화 — 1024 이상 포트만 쓰므로 추가 권한이 필요 없다.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+AmbientCapabilities=
+SystemCallArchitectures=native
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

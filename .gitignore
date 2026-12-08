@@ -1,0 +1,27 @@
+.aider*
+.DS_Store
+*.zip
+
+# 커버리지 프로파일·파이썬 캐시 — 빌드·테스트마다 다시 생긴다
+*.profraw
+*.profdata
+__pycache__/
+
+# 게시·검증 산출물(앱 zip·APK·manifest·보고서) — 디스크의 dist/(이전 판은 dist/old/)에만 둔다
+/dist/
+
+# QA 증거 중 화면·영상·스테이징 사본·원본 로그는 로컬에만(개인 화면·서명 정보 노출 위험, 용량).
+# 기록(md·txt·json)과 QA 도구 소스는 추적한다.
+/qa/**/*.png
+/qa/**/*.jpg
+/qa/**/*.mp4
+/qa/**/*.mov
+/qa/**/*.gif
+/qa/**/*.log
+/qa/**/staging/
+
+# Rust 빌드 산출물(NotchBridge Windows·MacHelper·Relay)
+/target/
+
+# 릴리스 작업 폴더 — 버전·빌드 작업 중의 시작 스냅샷·설치 전 백업·후보(scripts/release_workspace.py). 게시 후 자동 정리.
+/.release-work/

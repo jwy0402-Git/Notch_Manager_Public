@@ -1,0 +1,97 @@
+{
+ "version": 1,
+ "maxTextBytes": 1048576,
+ "note": "body is sent exactly as written: no trim, no newline conversion, no Unicode normalization. bytes = UTF-8 byte count, sha256 = lowercase hex of the UTF-8 bytes.",
+ "vectors": [
+  {
+   "name": "korean_english",
+   "body": "\uac10\uc0ac \ubcf4\uace0\uc11c Report \ud55c\uae00\uacfc English\uac00 \uc11e\uc778 \ubb38\uc7a5\uc785\ub2c8\ub2e4.",
+   "bytes": 68,
+   "sha256": "f96e8a63cd6c48e02204a7d4eaa2a4c394a1163b1184c8f2d4e6aa973706050e"
+  },
+  {
+   "name": "emoji",
+   "body": "\ud83d\udc4d\ud83c\udffd \uac00\uc871 \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\u200d\ud83d\udc66 \uad6d\uae30 \ud83c\uddf0\ud83c\uddf7 \u2705",
+   "bytes": 61,
+   "sha256": "588a0726b61f7f48dbe292651e49d216803c0433c085849d0cd95d10347d1e3c"
+  },
+  {
+   "name": "multiline_lf",
+   "body": "\uccab \uc904\n\ub458\uc9f8 \uc904\n\n\ub137\uc9f8 \uc904(\uc704\ub294 \ube48 \uc904)\n",
+   "bytes": 47,
+   "sha256": "300cd06955c41eb39a0425653c90fb06ecdcc245ca59e66c7a5b5fee8ef337eb"
+  },
+  {
+   "name": "multiline_crlf",
+   "body": "line1\r\nline2\r\n\r\nline4\r\n",
+   "bytes": 23,
+   "sha256": "88b317bff640e9b3daa88fafb5bc19e2899106c0e42309f76d6e5af10bad8be9"
+  },
+  {
+   "name": "tabs_and_leading_spaces",
+   "body": "\tdef f(x):\n\t\treturn x\n    four spaces\n  two spaces  trailing  \n",
+   "bytes": 63,
+   "sha256": "1724473cefad68f3597c9344f9758f088a36f29df3c182ce0e1e4fce410debe3"
+  },
+  {
+   "name": "only_whitespace",
+   "body": "  \n\t\n ",
+   "bytes": 6,
+   "sha256": "b1435b232f41218d6bb08488e7d4dfaaf61171e382a34e2be2cf55a9877c4609"
+  },
+  {
+   "name": "markdown_source",
+   "body": "# \uc81c\ubaa9\n\n- \ud56d\ubaa9 **\uad75\uac8c**\n\n```rust\nfn main() { println!(\"{}\", 1 << 20); }\n```\n\n| a | b |\n|---|---|\n",
+   "bytes": 103,
+   "sha256": "7f1e492545b3378c557196403e680bc5786da128898b6cdb6e470d8144a4c3c5"
+  },
+  {
+   "name": "json_source",
+   "body": "{\n  \"\ud0a4\": \"\uac12\",\n  \"escaped\": \"quote \\\" backslash \\\\ newline \\n\",\n  \"n\": [1, 2.5, null, true]\n}",
+   "bytes": 96,
+   "sha256": "ebf06669effa15aa4476cb6cc44aad6d1a4cce115cad7931eb62afa0e4363b31"
+  },
+  {
+   "name": "xml_source",
+   "body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<root attr='a&amp;b'>\n  <![CDATA[ <raw> & ]]>\n</root>\n",
+   "bytes": 93,
+   "sha256": "b7cb8982d2ecc85c2d7bef827796c1caf688f7e0e2fc97b2fa6cc5b2c15ae884"
+  },
+  {
+   "name": "console_log",
+   "body": "2026-11-23T04:05:04+0900 INFO  agent: window process ended abnormally (0xC0000005)\n\u001b[31mERROR\u001b[0m path C:\\Users\\name\\AppData\\Local\n",
+   "bytes": 131,
+   "sha256": "1abe591f4fbe3e75433cd90bc4ecdc8ec7d61323dbfbe519ef492885484717ee"
+  },
+  {
+   "name": "nfd_hangul_not_normalized",
+   "body": "\u1112\u1161\u11ab\u1100\u1173\u11af vs \ud55c\uae00",
+   "bytes": 28,
+   "sha256": "646649f16ab38d692e2ae1a65f5caf8dc9c93312ca32e56869cc12a4c94aae85"
+  },
+  {
+   "name": "combining_and_zero_width",
+   "body": "e\u0301 a\u200bb \u200d \ufeff\ub05d",
+   "bytes": 20,
+   "sha256": "824c1dc571e074d4e85caf3f72cb8325a75c4ff1da99f5def02a08278b8a61db"
+  },
+  {
+   "name": "astral_and_cjk",
+   "body": "\ud835\udd18\ud835\udd2b\ud835\udd26\ud835\udd20\ud835\udd2c\ud835\udd21\ud835\udd22 \ud842\udfb7\u91ce\u5bb6 \u6f22\u5b57",
+   "bytes": 46,
+   "sha256": "10c0d19fb74435edf3ef7c393b47042e2dd85a5dbe39d537247a571e7c8e7981"
+  },
+  {
+   "name": "control_separators",
+   "body": "a\u2028b\u2029c\u000bd\fe\u0085f",
+   "bytes": 16,
+   "sha256": "9b097b60eee1e5a4dfc175fec4148bfd902d7411abd87d6fd57167c1b0483cfa"
+  },
+  {
+   "name": "trailing_blank_lines",
+   "body": "\ub05d\uc5d0 \ube48 \uc904 \uc14b\n\n\n",
+   "bytes": 21,
+   "sha256": "8bf8e1597e029a7d120a39e7edcd6b8e5ba473a6f6ffe0b5eff1d0185f90577c"
+  }
+ ]
+}

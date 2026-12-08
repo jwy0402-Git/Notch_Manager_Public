@@ -1,0 +1,193 @@
+name: CI
+
+# 감사 보고서 H4 대응.
+#
+# 26,412 LOC에 커밋 3개, CI 없음, 테스트 하네스 3회 중 1회 실패 상태였다.
+# 회귀가 커밋 시점이 아니라 사용 시점에 발견되는 구조였고, 원인 커밋을
+# 좁힐 수단도 없었다.
+#
+# 게이트 설계 원칙
+#   1. 결정론적인 것을 먼저 돌린다. core-tests는 앱 호스트 없이 도는
+#      418 테스트 / 0.8초 타깃이므로 1차 방어선으로 가장 싸다.
+#   2. 개선을 고정한다. 경고 42건(감사 시점 105)과 커버리지 실측치를
+#      기준선으로 박아, 조용한 후퇴를 막는다.
+#   3. app-tests가 러너 환경(접근성·마이크·화면 기록 권한 부재)에서
+#      깨진다면, 그것은 비활성화할 이유가 아니라 해당 로직을 host-free
+#      타깃으로 옮겨야 한다는 신호로 읽는다.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      windows:
+        description: "NotchBridge Windows 시험만(windows-latest에서 cargo test) — macOS 작업은 건너뜀"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  # ── 1차 방어선 ────────────────────────────────────────────────────────
+  # 앱 호스트 없이 도는 순수 로직. 가장 빠르고 가장 결정론적이다.
+  core-tests:
+    if: ${{ !inputs.windows }}
+    name: Core tests (host-free)
+    runs-on: macos-15
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 툴체인 기록
+        run: |
+          xcodebuild -version
+          swift --version
+
+      # objectVersion 77 / PBXFileSystemSynchronizedRootGroup 을 쓰므로
+      # Xcode 16 미만에서는 프로젝트 자체가 열리지 않는다. 먼저 걸러낸다.
+      - name: Xcode 16 이상인지 확인
+        run: |
+          major=$(xcodebuild -version | sed -n '1s/Xcode \([0-9]*\).*/\1/p')
+          echo "Xcode major: $major"
+          if [ "$major" -lt 16 ]; then
+            echo "::error::이 프로젝트는 Xcode 16 이상이 필요합니다 (objectVersion 77). 러너 이미지를 올리세요."
+            exit 1
+          fi
+
+      - name: Core 테스트
+        working-directory: Notch_Management
+        run: npm run test:core
+
+  # ── 경고 기준선 ───────────────────────────────────────────────────────
+  # core-tests와 병렬. 경고 증가는 테스트 실패와 독립적인 신호다.
+  warnings:
+    if: ${{ !inputs.windows }}
+    name: Warning baseline (42)
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 경고 게이트
+        working-directory: Notch_Management
+        run: npm run gate:warnings
+
+  # ── 앱 테스트 + 커버리지 후퇴 차단 ────────────────────────────────────
+  app-tests:
+    if: ${{ !inputs.windows }}
+    name: App tests + coverage gate
+    runs-on: macos-15
+    timeout-minutes: 40
+    needs: core-tests
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 앱 테스트 (커버리지 수집)
+        working-directory: Notch_Management
+        run: npm test
+
+      - name: 커버리지 게이트
+        working-directory: Notch_Management
+        run: npm run gate:coverage
+
+      # 실패했을 때 로그만 보고 원인을 좁히기 어려우므로 결과 번들을 남긴다.
+      - name: xcresult 보관
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcresult
+          path: /tmp/NotchManagerUnsignedDerivedData/Logs/Test/*.xcresult
+          retention-days: 7
+          if-no-files-found: warn
+
+  # ── Electron 컴패니언 ─────────────────────────────────────────────────
+  # 테스트가 Node 빌트인만 쓰므로 npm install 없이 돌고, macOS 러너도 필요 없다.
+  dust-tests:
+    if: ${{ !inputs.windows }}
+    name: Dust companion tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: 컴패니언 테스트
+        working-directory: Dust_Desktop_Pet/dust-desktop-pet
+        run: node --test test/*.test.js
+
+  # ── NotchBridge Windows(수동 실행 windows=true일 때만) ──────────────────
+  # Windows 실제 동작(휴지통 이동 등)은 이 러너에서만 확인할 수 있다. main push·PR에서는 돌지 않는다.
+  notchbridge-windows:
+    name: NotchBridge Windows tests (windows-latest)
+    if: ${{ inputs.windows }}
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 툴체인 기록
+        run: |
+          rustc --version
+          cargo --version
+
+      # 판정 대상: 엔진(nb-localsend)·Windows Agent — 휴지통 등 Windows 실제 동작 시험이 여기에 있다.
+      - name: 시험(엔진·Windows Agent — 판정 대상)
+        env:
+          NOTCHBRIDGE_DISCOVERY: "off"
+        run: cargo test --locked --no-fail-fast -p nb-localsend -p notchbridge-windows -- --nocapture --test-threads=2
+
+      # 창을 실제로 띄워 본다(v0.1.3 B9) — B8까지는 단위 시험만 돌려서 "창이 안 열리는" 결함을 잡지 못했다.
+      # 러너에는 GPU가 없다(DX12 WARP) — 실제 그래픽 드라이버 결함은 여기서 재현되지 않는다. 확인하는 것:
+      # ① 창 프로세스가 첫 화면을 그린다(--probe, 종료 코드 0) ② 창 프로세스가 죽으면 Agent가 OpenGL로 다시 띄우고 기록한다(결함 주입).
+      - name: 창 실행 확인(창 검사 · Agent 감시)
+        shell: pwsh
+        env:
+          NOTCHBRIDGE_DISCOVERY: "off"
+        run: |
+          cargo build --locked -p notchbridge-windows
+          $exe = Join-Path $PWD "target\debug\NotchBridge.exe"
+          $data = Join-Path $env:LOCALAPPDATA "NotchBridge"
+          $p = Start-Process $exe -ArgumentList '--window','devices','--probe' -PassThru
+          if (-not $p.WaitForExit(60000)) { $p.Kill(); throw "window probe did not finish in 60s" }
+          "probe exit code: $($p.ExitCode)"
+          Get-Content (Join-Path $data "logs\window.log") -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "window probe failed" }
+          $probe = Get-Content (Join-Path $data "window-probe.txt")
+          "probe: $probe"
+          if ($probe -notmatch 'Dx12') { throw "expected the DX12 backend, got: $probe" }
+
+          # 받기 확인·알림 창: 백그라운드에서 떠도 화면에 올라오고, 최소화돼도 되돌아온다.
+          $p = Start-Process $exe -ArgumentList '--prompt-check' -PassThru
+          if (-not $p.WaitForExit(30000)) { $p.Kill(); throw "prompt check did not finish in 30s" }
+          $prompt = Get-Content (Join-Path $data "prompt-check.txt")
+          "prompt check: $prompt"
+          if ($p.ExitCode -ne 0) { throw "prompt window was not surfaced: $prompt" }
+
+          $env:NOTCHBRIDGE_FAULT = "window-crash-all"
+          Start-Process $exe
+          Start-Sleep 20
+          $log = Get-Content (Join-Path $data "logs\agent.log") -Raw
+          $log
+          & $exe --quit | Out-Null
+          Start-Sleep 3
+          Get-Process NotchBridge -ErrorAction SilentlyContinue | Stop-Process -Force
+          if ($log -notmatch 'retrying with OpenGL') { throw "agent did not retry with OpenGL after the window process died" }
+          if ($log -notmatch 'ended abnormally \(0xC0000005') { throw "agent did not record the exit code" }
+          if ($log -notmatch 'renderer Glow') { throw "agent did not report the OpenGL failure" }
+
+      # 참고용: 작업 공간 전체. nb-remote 강제 TURN 중계 시험은 러너 네트워크(루프백↔LAN 주소 경로 없음, os error 10049)로 실패한다(2026-11-16 기준선).
+      - name: 시험(작업 공간 전체 — 참고용)
+        continue-on-error: true
+        env:
+          NOTCHBRIDGE_DISCOVERY: "off"
+        run: cargo test --workspace --locked --no-fail-fast -- --test-threads=2

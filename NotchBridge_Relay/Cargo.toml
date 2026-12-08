@@ -1,0 +1,29 @@
+[package]
+name = "notchbridge-relay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "NotchBridge Native Remote Connectivity server: signaling (WebSocket), STUN and TURN relay. Never sees file contents."
+
+[[bin]]
+name = "notchbridge-relay"
+path = "src/main.rs"
+
+[dependencies]
+nb-signal-proto = { path = "../NotchBridge_Shared/nb-signal-proto" }
+anyhow.workspace = true
+base64.workspace = true
+futures.workspace = true
+hmac.workspace = true
+log.workspace = true
+rand.workspace = true
+serde_json.workspace = true
+sha1.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-pemfile = "2"
+turn = "0.17"
+webrtc-util = "0.17"
+env_logger = "0.11"

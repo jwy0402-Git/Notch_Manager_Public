@@ -1,0 +1,38 @@
+{
+  "description": "Control Deck(v0.1.4 B1) — 태블릿이 보내는 동작과 호스트가 읽는 방식. Mac(Swift) · Android(Kotlin) · Windows(Rust)가 같은 벡터로 맞춘다.",
+  "paths": { "catalog": "/api/notchbridge/v1/workspace/deck", "stats": "/api/notchbridge/v1/workspace/deck/stats", "run": "/api/notchbridge/v1/workspace/deck/run", "icon": "/api/notchbridge/v1/workspace/deck/icon/" },
+  "host": {
+    "description": "들어오는 연결이 막힌 PC: PC가 태블릿의 서버에 먼저 접속해 요청을 받아 가고(next, 길게 기다림) 답을 돌려준다(reply). 요청은 Mac이 직접 받는 것과 같은 method·path·body.",
+    "next": "/api/notchbridge/v1/workspace/host/next",
+    "reply": "/api/notchbridge/v1/workspace/host/reply",
+    "requests": { "requests": [ { "id": "r1", "method": "POST", "path": "/api/notchbridge/v1/workspace/deck/run", "body": "{\"kind\":\"media\",\"target\":\"mute\"}" }, { "id": "r2", "method": "GET", "path": "/api/notchbridge/v1/workspace/deck" } ] },
+    "replies": [ { "id": "r1", "status": 200, "contentType": "application/json; charset=utf-8", "body": "{\"ok\":true}" }, { "id": "r3", "status": 200, "contentType": "image/png", "bodyHex": "8950" }, { "id": "r4", "status": 403 } ]
+  },
+  "kinds": ["app", "url", "keys", "media", "system"],
+  "media": ["playPause", "next", "previous", "volumeUp", "volumeDown", "mute"],
+  "system": ["lockScreen", "sleepDisplay"],
+  "chords": [
+    { "input": "cmd+shift+4", "canonical": "shift+meta+4" },
+    { "input": "Ctrl + Alt + Delete", "canonical": "ctrl+alt+delete" },
+    { "input": "win+d", "canonical": "meta+d" },
+    { "input": "meta+SHIFT+ctrl+alt+f12", "canonical": "ctrl+alt+shift+meta+f12" },
+    { "input": "option+left", "canonical": "alt+left" },
+    { "input": "space", "canonical": "space" },
+    { "input": "ctrl+bracketleft", "canonical": "ctrl+bracketleft" }
+  ],
+  "invalidChords": ["", "ctrl", "ctrl+shift", "a+b", "ctrl+ctrl+a", "ctrl+f25", "ctrl+plus+plus", "ctrl++", "hyper+a", "ctrl+ab"],
+  "actions": [
+    { "json": { "kind": "app", "target": "com.apple.Safari" }, "valid": true },
+    { "json": { "kind": "url", "target": "https://example.com/a?b=1" }, "valid": true },
+    { "json": { "kind": "url", "target": "file:///etc/passwd" }, "valid": false },
+    { "json": { "kind": "url", "target": "javascript:alert(1)" }, "valid": false },
+    { "json": { "kind": "keys", "target": "cmd+space" }, "valid": true },
+    { "json": { "kind": "keys", "target": "cmd" }, "valid": false },
+    { "json": { "kind": "media", "target": "playPause" }, "valid": true },
+    { "json": { "kind": "media", "target": "eject" }, "valid": false },
+    { "json": { "kind": "system", "target": "lockScreen" }, "valid": true },
+    { "json": { "kind": "system", "target": "shutdown" }, "valid": false },
+    { "json": { "kind": "shell", "target": "rm -rf /" }, "valid": false },
+    { "json": { "kind": "app", "target": "" }, "valid": false }
+  ]
+}

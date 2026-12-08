@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "intents": [
+    { "keyword": "restore workstation", "workflowID": "restore_workstation" },
+    { "keyword": "open research",        "workflowID": "open_research" },
+    { "keyword": "research setup",       "workflowID": "open_research" },
+    { "keyword": "market analysis",      "workflowID": "market_analysis" },
+    { "keyword": "recording mode",       "workflowID": "recording_mode" },
+    { "keyword": "launch streaming",     "workflowID": "launch_streaming" },
+    { "keyword": "focus mode",           "workflowID": "focus_mode" },
+    { "keyword": "go to sleep",          "workflowID": "sleep" },
+    { "keyword": "streaming",            "workflowID": "launch_streaming" },
+    { "keyword": "workstation",          "workflowID": "restore_workstation" },
+    { "keyword": "research",             "workflowID": "open_research" },
+    { "keyword": "recording",            "workflowID": "recording_mode" },
+    { "keyword": "focus",                "workflowID": "focus_mode" },
+    { "keyword": "cancel",               "workflowID": "cancel" },
+    { "keyword": "sleep",                "workflowID": "sleep" }
+  ]
+}

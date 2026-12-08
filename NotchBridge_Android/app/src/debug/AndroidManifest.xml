@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 디버그 빌드 전용(릴리스 APK에는 들어가지 않는다). adb shell(DUMP 권한 보유)만 보낼 수 있다. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name="com.nixuslab.notchbridge.debug.DebugCommandReceiver"
+            android:exported="true"
+            android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="com.nixuslab.notchbridge.debug.APPROVE" />
+                <action android:name="com.nixuslab.notchbridge.debug.REJECT" />
+                <action android:name="com.nixuslab.notchbridge.debug.ANNOUNCE" />
+                <action android:name="com.nixuslab.notchbridge.debug.ADD_PEER" />
+                <action android:name="com.nixuslab.notchbridge.debug.IDENTITY" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

@@ -1,0 +1,214 @@
+{
+ "_comment": "NotchBridge \ud3f4\ub354 \uacbd\ub85c \uacc4\uc57d \uc2dc\ud5d8 \ubca1\ud130(v0.1.3 B4). docs/notchbridge/FOLDER_TRANSFER_CONTRACT.md \u00a73. valid=[input, expected NFC], invalid=[input, reason], collisions: 'paths' are file entries of one manifest.",
+ "limits": {
+  "maxComponentUtf8Bytes": 255,
+  "maxDepth": 64,
+  "maxPathUtf8Bytes": 1024,
+  "maxFiles": 10000
+ },
+ "valid": [
+  [
+   "Project_Package/README.md",
+   "Project_Package/README.md"
+  ],
+  [
+   "Project_Package/src/utils/parser.ts",
+   "Project_Package/src/utils/parser.ts"
+  ],
+  [
+   "\u1111\u1173\u1105\u1169\u110c\u1166\u11a8\u1110\u1173/\u110c\u1161\u1105\u116d/\u1112\u1161\u11ab\u1100\u1173\u11af \u1111\u1161\u110b\u1175\u11af.txt",
+   "\ud504\ub85c\uc81d\ud2b8/\uc790\ub8cc/\ud55c\uae00 \ud30c\uc77c.txt"
+  ],
+  [
+   "a/b c/d-e_f (1).png",
+   "a/b c/d-e_f (1).png"
+  ],
+  [
+   "Root/.hidden",
+   "Root/.hidden"
+  ],
+  [
+   "Root/con2.txt",
+   "Root/con2.txt"
+  ],
+  [
+   "Root/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "Root/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  ]
+ ],
+ "invalid": [
+  [
+   "",
+   "empty"
+  ],
+  [
+   "/abs/x",
+   "absolute"
+  ],
+  [
+   "Root/x/",
+   "trailing-slash"
+  ],
+  [
+   "a//b",
+   "empty-component"
+  ],
+  [
+   "../x",
+   "dot-dot"
+  ],
+  [
+   "a/../b",
+   "dot-dot"
+  ],
+  [
+   "a/./b",
+   "dot"
+  ],
+  [
+   ".",
+   "dot"
+  ],
+  [
+   "a\\b",
+   "backslash"
+  ],
+  [
+   "C:/x",
+   "colon"
+  ],
+  [
+   "a/b:c",
+   "colon"
+  ],
+  [
+   "//server/share/x",
+   "absolute"
+  ],
+  [
+   "a/b<c",
+   "forbidden-char"
+  ],
+  [
+   "a/b>c",
+   "forbidden-char"
+  ],
+  [
+   "a/b\"c",
+   "forbidden-char"
+  ],
+  [
+   "a/b|c",
+   "forbidden-char"
+  ],
+  [
+   "a/b?c",
+   "forbidden-char"
+  ],
+  [
+   "a/b*c",
+   "forbidden-char"
+  ],
+  [
+   "a/b\u0000c",
+   "control-char"
+  ],
+  [
+   "a/b\u001fc",
+   "control-char"
+  ],
+  [
+   "a/b\u007fc",
+   "control-char"
+  ],
+  [
+   "a/b.",
+   "trailing-dot-or-space"
+  ],
+  [
+   "a/b ",
+   "trailing-dot-or-space"
+  ],
+  [
+   "a /b",
+   "trailing-dot-or-space"
+  ],
+  [
+   "CON/x",
+   "reserved-name"
+  ],
+  [
+   "Root/con.txt",
+   "reserved-name"
+  ],
+  [
+   "Root/Nul",
+   "reserved-name"
+  ],
+  [
+   "Root/lpt9.log",
+   "reserved-name"
+  ],
+  [
+   "Root/COM1",
+   "reserved-name"
+  ],
+  [
+   "aux",
+   "reserved-name"
+  ],
+  [
+   "Root/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+   "component-too-long"
+  ],
+  [
+   "d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d/d",
+   "too-deep"
+  ],
+  [
+   "Root/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy/z",
+   "path-too-long"
+  ]
+ ],
+ "collisions": [
+  {
+   "paths": [
+    "A/x.txt",
+    "a/X.txt"
+   ],
+   "ok": false,
+   "reason": "case-insensitive-duplicate"
+  },
+  {
+   "paths": [
+    "a/b",
+    "a/b/c"
+   ],
+   "ok": false,
+   "reason": "file-is-parent"
+  },
+  {
+   "paths": [
+    "a/b/c",
+    "a/b/d"
+   ],
+   "ok": true
+  },
+  {
+   "paths": [
+    "\u1100\u1161/\u1102\u1161.txt",
+    "\uac00/\ub098.txt"
+   ],
+   "ok": false,
+   "reason": "nfc-duplicate"
+  },
+  {
+   "paths": [
+    "Root1/x",
+    "root1/y"
+   ],
+   "ok": false,
+   "reason": "root-case-duplicate"
+  }
+ ]
+}

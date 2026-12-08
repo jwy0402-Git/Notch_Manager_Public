@@ -1,0 +1,25 @@
+# Gradle / build outputs
+.gradle/
+build/
+app/build/
+.kotlin/
+captures/
+*.apk
+*.aab
+*.ap_
+*.dex
+output-metadata.json
+
+# Local machine config (contains sdk.dir)
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+
+# Signing material must never be committed
+*.jks
+*.keystore
+*.p12
+*.pem

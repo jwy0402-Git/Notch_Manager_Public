@@ -1,0 +1,52 @@
+name: NotchBridge for Windows
+
+# v0.1.3 Build 1 — Windows 러너에서 Rust 작업 공간을 시험하고 x64 실행 파일을 만든다.
+# 수동 실행 전용(workflow_dispatch): push만으로는 돌지 않는다. 비공개 저장소의 Windows 분은 과금되므로
+# 사용자가 Actions 화면에서 직접 실행할 때만 쓴다. 서명은 하지 않는다(Authenticode 인증서 없음 — unsigned로 기록).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Windows x64 — test + build (unsigned)
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 툴체인 기록
+        shell: bash
+        run: |
+          rustc --version
+          cargo --version
+
+      # Swift 하네스(Mac 전용)가 필요한 상호운용·전체 경로 시험은 SKIP을 출력한다.
+      # 나머지(서버 상태 기계, 봉인·페어링, WebRTC 터널 E2E, Windows 경로 규칙, DPAPI·Known Folder 컴파일)는 실제 Windows에서 돈다.
+      - name: 시험
+        shell: bash
+        run: cargo test --workspace --locked
+
+      - name: 릴리스 빌드(x86_64-pc-windows-msvc)
+        shell: bash
+        run: cargo build --release --locked -p notchbridge-windows
+
+      # NotchBridge.exe는 트레이·창(GUI subsystem)이라 러너에서 띄우지 않는다. 콘솔 도구로 상태·자가 진단만 본다.
+      - name: 실행 스모크(콘솔 도구 — 데이터는 러너 임시 프로필)
+        shell: bash
+        env:
+          NOTCHBRIDGE_DISCOVERY: "off"
+        run: |
+          ./target/release/notchbridge-cli.exe status
+          ./target/release/notchbridge-cli.exe selftest || echo "selftest reported failures (runner network policy may block multicast/ports)"
+
+      - name: 산출물
+        uses: actions/upload-artifact@v4
+        with:
+          name: NotchBridge_Windows_x64_unsigned
+          path: |
+            target/release/NotchBridge.exe
+            target/release/notchbridge-cli.exe
+          retention-days: 7

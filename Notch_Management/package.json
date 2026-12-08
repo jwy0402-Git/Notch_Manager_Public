@@ -1,0 +1,17 @@
+{
+  "name": "notch-management",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "xcodebuild test -project Notch_Management.xcodeproj -scheme Notch_Management -destination 'platform=macOS' -derivedDataPath /tmp/NotchManagerUnsignedDerivedData -enableCodeCoverage YES CODE_SIGNING_ALLOWED=NO",
+    "test:core": "xcodebuild test -project Notch_Management.xcodeproj -scheme Notch_ManagementCore -destination 'platform=macOS' -derivedDataPath /tmp/NotchManagerUnsignedDerivedData CODE_SIGNING_ALLOWED=NO",
+    "test:app": "xcodebuild test -project Notch_Management.xcodeproj -scheme Notch_Management -destination 'platform=macOS' -derivedDataPath /tmp/NotchManagerUnsignedDerivedData -only-testing:Notch_ManagementTests CODE_SIGNING_ALLOWED=NO",
+    "test:release": "python3 -m unittest discover -s scripts/tests",
+    "gate:coverage": "zsh scripts/ci-coverage-gate.sh",
+    "gate:warnings": "zsh scripts/ci-warning-gate.sh",
+    "gate:bundle": "zsh scripts/inspect-release-bundle.sh",
+    "ci": "npm run test:core && npm test && npm run test:release && npm run test:android && npm run gate:coverage && npm run gate:warnings",
+    "build:standalone": "zsh scripts/build-standalone.sh",
+    "test:android": "cd ../NotchBridge_Android && JAVA_HOME=${JAVA_HOME:-/opt/homebrew/opt/openjdk@21/libexec/openjdk.jdk/Contents/Home} ANDROID_HOME=${ANDROID_HOME:-/opt/homebrew/share/android-commandlinetools} ./gradlew --no-daemon -q testDebugUnitTest"
+  }
+}

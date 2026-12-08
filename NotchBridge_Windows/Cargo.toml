@@ -1,0 +1,63 @@
+[package]
+name = "notchbridge-windows"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "NotchBridge for Windows — tray agent: LocalSend LAN transfer + Native Remote Connectivity with NotchManager on macOS"
+
+[lib]
+name = "notchbridge_windows"
+path = "src/lib.rs"
+
+[[bin]]
+name = "NotchBridge"
+path = "src/main.rs"
+
+[[bin]]
+name = "notchbridge-cli"
+path = "src/bin/notchbridge-cli.rs"
+
+[build-dependencies]
+# Windows 대상에서만 실행 파일 리소스(아이콘·버전·manifest)를 넣는다(build.rs) — MSVC는 rc.exe, GNU는 windres.
+embed-resource = "3"
+
+[dependencies]
+nb-localsend = { path = "../NotchBridge_Shared/nb-localsend" }
+nb-remote = { path = "../NotchBridge_Shared/nb-remote" }
+anyhow.workspace = true
+base64.workspace = true
+log.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+env_logger = "0.11"
+async-trait.workspace = true
+hex.workspace = true
+# Control Deck 앱 ID(바로 가기 경로의 해시, v0.1.4 B1)
+sha2.workspace = true
+# 활동 목록의 실제 시각(이 PC의 시간대) — v0.1.3 B11
+time = { version = "0.3", features = ["local-offset"] }
+# GUI(트레이·창) — 렌더러는 wgpu(DX12/WARP, GPU 없는 VM·원격 데스크톱 포함) 우선, 안 되면 glow(OpenGL)
+# clipboard: 운영체제 클립보드(arboard) — 없으면 "전체 복사"·Ctrl+C/V가 앱 안에서만 돈다(v0.1.3 B13 실기 수리)
+eframe = { version = "0.37", default-features = false, features = ["wgpu", "glow", "default_fonts", "clipboard"] }
+# 사용자가 누른 복사가 실제로 클립보드에 들어갔는지 다시 읽어 확인한다(egui-winit이 이미 쓰는 같은 crate)
+arboard = { version = "3.6", default-features = false }
+tray-icon = "0.26"
+rfd = "0.18"
+winit = "0.30"
+
+[target.'cfg(windows)'.dependencies]
+# 송신 원본 휴지통 이동(IFileOperation·진행 sink, v0.1.3 B3) — 의존성 트리에 이미 있는 0.62를 쓴다
+windows-core = "0.62"   # #[implement] 매크로가 ::windows_core 경로로 펼쳐진다
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_System_Com", "Win32_System_WindowsProgramming", "Win32_UI_Shell", "Win32_UI_Shell_Common", "Win32_UI_WindowsAndMessaging", "UI_Notifications", "Data_Xml_Dom",
+    # 화면 공유(v0.1.4 B1): 화면 복제(DXGI·D3D11)와 H.264 인코더(Media Foundation)
+    "Win32_Graphics_Dxgi", "Win32_Graphics_Dxgi_Common", "Win32_Graphics_Direct3D", "Win32_Graphics_Direct3D11", "Win32_Graphics_Gdi", "Win32_Media_MediaFoundation", "Win32_System_Variant", "Win32_System_Ole", "Win32_Security"] }
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Cryptography", "Win32_UI_Shell", "Win32_System_Com", "Win32_System_Registry", "Win32_Globalization", "Win32_UI_WindowsAndMessaging", "Win32_UI_Accessibility", "Win32_NetworkManagement_IpHelper", "Win32_NetworkManagement_Ndis", "Win32_Networking_WinSock", "Win32_UI_Input_KeyboardAndMouse", "Win32_System_SystemInformation", "Win32_System_Power", "Win32_System_Shutdown", "Win32_System_Threading", "Win32_Storage_FileSystem", "Win32_Devices_DeviceAndDriverInstallation", "Win32_Devices_Usb", "Win32_System_IO"] }
+
+[dev-dependencies]
+notchbridge-relay = { path = "../NotchBridge_Relay" }
+env_logger = "0.11"
+sha2.workspace = true
+hex.workspace = true

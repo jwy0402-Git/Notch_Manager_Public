@@ -1,0 +1,10 @@
+{
+  "id": "recording_mode",
+  "name": "Recording Mode",
+  "steps": [
+    { "type": "launchApp",      "bundleID": "com.apple.QuickTimePlayerX" },
+    { "type": "wait",           "seconds": 1.5 },
+    { "type": "activateApp",    "bundleID": "com.apple.QuickTimePlayerX" },
+    { "type": "postEvent",      "event": "commandSuccess" }
+  ]
+}

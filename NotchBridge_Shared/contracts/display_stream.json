@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "note": "NotchBridge display stream v1 (v0.1.4 B1). Runs on the USB service stream 'display' (Mac) or on a connection the Windows PC opens to the tablet's server (POST /api/notchbridge/v1/workspace/host/display?token=..., Upgrade: nb-display). Since v0.1.4 B2 also on a connection the tablet opens to the Mac's server on the same network (POST /api/notchbridge/v1/workspace/display/stream?token=..., Upgrade: nb-display; private LAN addresses only; the Mac sends ping every 2 s). The start request may carry mode 'extend' | 'mirror' (absent = host default); a Mac offer carries mode 'mirror' when it mirrors its main screen. Message = type(u8) length(u32 BE) payload. Host->tablet: 1 config(JSON) 2 video(flags u8 [bit0 keyframe, bit1 parameter sets] + pts micros u64 BE + Annex-B) 3 bye(JSON) 4 ping(empty; sent by a Windows host every 2 s while the screen is unchanged). Tablet->host: 16 input(14 bytes) 17 keyframe request 18 stats(JSON). Unknown types are skipped.",
+  "service": "display",
+  "maxPayload": 8388608,
+  "types": {
+    "config": 1,
+    "video": 2,
+    "bye": 3,
+    "ping": 4,
+    "input": 16,
+    "keyframe": 17,
+    "stats": 18
+  },
+  "messages": [
+    {
+      "name": "keyframe_request",
+      "type": 17,
+      "payloadHex": "",
+      "hex": "1100000000"
+    },
+    {
+      "name": "video_keyframe_with_parameter_sets",
+      "type": 2,
+      "payloadHex": "03000000000012d6870000000167640028",
+      "hex": "020000001103000000000012d6870000000167640028",
+      "keyframe": true,
+      "hasParameterSets": true,
+      "presentationMicros": 1234567,
+      "dataHex": "0000000167640028"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "finger_down_center",
+      "action": 0,
+      "tool": 0,
+      "pointer": 0,
+      "buttons": 1,
+      "x": 32768,
+      "y": 32768,
+      "pressure": 65535,
+      "deltaX": 0,
+      "deltaY": 0,
+      "hex": "0000000180008000ffff00000000"
+    },
+    {
+      "name": "stylus_move_light",
+      "action": 1,
+      "tool": 1,
+      "pointer": 0,
+      "buttons": 1,
+      "x": 100,
+      "y": 65535,
+      "pressure": 4096,
+      "deltaX": 0,
+      "deltaY": 0,
+      "hex": "010100010064ffff100000000000"
+    },
+    {
+      "name": "second_finger_up",
+      "action": 2,
+      "tool": 0,
+      "pointer": 1,
+      "buttons": 0,
+      "x": 0,
+      "y": 0,
+      "pressure": 0,
+      "deltaX": 0,
+      "deltaY": 0,
+      "hex": "0200010000000000000000000000"
+    },
+    {
+      "name": "scroll_down_left",
+      "action": 5,
+      "tool": 2,
+      "pointer": 0,
+      "buttons": 0,
+      "x": 1000,
+      "y": 2000,
+      "pressure": 0,
+      "deltaX": -120,
+      "deltaY": 240,
+      "hex": "0502000003e807d00000ff8800f0"
+    }
+  ],
+  "plans": [
+    {
+      "name": "galaxy_tab_s7_plus",
+      "request": {
+        "widthPixels": 2800,
+        "heightPixels": 1752,
+        "refreshRate": 120,
+        "densityDpi": 266,
+        "codecs": [
+          "hevc",
+          "h264"
+        ]
+      },
+      "offer": {
+        "width": 2800,
+        "height": 1752,
+        "fps": 60,
+        "codec": "hevc",
+        "scale": 2
+      }
+    },
+    {
+      "name": "portrait_is_laid_flat",
+      "request": {
+        "widthPixels": 1752,
+        "heightPixels": 2800,
+        "refreshRate": 60,
+        "densityDpi": 266,
+        "codecs": [
+          "h264"
+        ]
+      },
+      "offer": {
+        "width": 2800,
+        "height": 1752,
+        "fps": 60,
+        "codec": "h264",
+        "scale": 2
+      }
+    },
+    {
+      "name": "small_tablet_no_hidpi",
+      "request": {
+        "widthPixels": 1921,
+        "heightPixels": 1201,
+        "refreshRate": 48,
+        "densityDpi": 224,
+        "codecs": [
+          "vp9",
+          "h264"
+        ]
+      },
+      "offer": {
+        "width": 1920,
+        "height": 1200,
+        "fps": 48,
+        "codec": "h264",
+        "scale": 1
+      }
+    },
+    {
+      "name": "too_large_is_shrunk",
+      "request": {
+        "widthPixels": 5120,
+        "heightPixels": 2880,
+        "refreshRate": 24,
+        "densityDpi": 300,
+        "codecs": []
+      },
+      "offer": {
+        "width": 3840,
+        "height": 2160,
+        "fps": 30,
+        "codec": "h264",
+        "scale": 2
+      }
+    }
+  ],
+  "serviceOpen": {
+    "json": "{\"service\":\"display\",\"token\":\"t-1\"}"
+  }
+}

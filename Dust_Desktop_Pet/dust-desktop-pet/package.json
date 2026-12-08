@@ -1,0 +1,21 @@
+{
+  "name": "dust-desktop-pet",
+  "version": "0.1.0",
+  "description": "Dust desktop avatar and runtime observer companion for Notch_Manager.",
+  "main": "src/main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.js",
+    "assets:extract": "node scripts/extract-dust-assets.js",
+    "hooks:status": "node src/setup/hooks-cli.js status",
+    "hooks:install": "node src/setup/hooks-cli.js install",
+    "hooks:uninstall": "node src/setup/hooks-cli.js uninstall"
+  },
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "sharp": "^0.35.1"
+  }
+}

@@ -1,0 +1,21 @@
+# 컴파일러 경고 기준선 — scripts/warning_baseline.py가 생성한다. 직접 편집하지 말 것.
+# 형식: <개수>\t<저장소 상대 경로>\t<메시지> (줄·열 번호 제외)
+1	<unknown>	main actor-isolated conformance of 'ScreenshotImageStore.Format' to 'Equatable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+1	Notch_Management/Managers/AudioTriggerService.swift	'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+1	Notch_Management/Managers/CameraManager.swift	main actor-isolated conformance of 'CameraManager' to 'AVCaptureFileOutputRecordingDelegate' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+1	Notch_Management/Managers/CodingQuota/CodingQuotaRefreshCoordinator.swift	main actor-isolated conformance of 'MenubarQuotaSnapshot' to 'Decodable' cannot be used in nonisolated context; this is an error in the Swift 6 language mode [#IsolatedConformances]
+3	Notch_Management/Managers/DisplayPreparationEngine.swift	no 'async' operations occur within 'await' expression [#UnnecessaryEffectMarker]
+1	Notch_Management/Managers/DustCompanionController.swift	call to main actor-isolated initializer 'init()' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_Management/Managers/DustCompanionController.swift	call to main actor-isolated static method 'defaultURL(fileManager:bundleIdentifier:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_Management/Managers/MemoryMonitor.swift	call to main actor-isolated static method 'allowsBackgroundPolling' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_Management/Managers/ScreenshotStore.swift	call to main actor-isolated instance method 'pixelSize(url:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_Management/Managers/ScreenshotStore.swift	main actor-isolated static property 'metadataDecoder' can not be referenced from a nonisolated context; this is an error in the Swift 6 language mode
+1	Notch_Management/Views/CodingQuota/CodingQuotaProviderCardView.swift	call to main actor-isolated initializer 'init(remainingPercent:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+2	Notch_ManagementCore/AgentInterop/HandoffArtifact.swift	call to main actor-isolated initializer 'init(registry:policy:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_ManagementCore/AgentInterop/PromptResolutionScope.swift	main actor-isolated property 'now' can not be referenced from a nonisolated context
+2	Notch_ManagementCore/AgentInterop/PromptTemplate.swift	call to main actor-isolated initializer 'init(registry:policy:)' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_ManagementCore/AgentInterop/PromptToken.swift	call to main actor-isolated static method 'isValidCharacter' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_ManagementCore/AgentInterop/ToolDescriptor.swift	call to main actor-isolated static method 'isValidCharacter' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_ManagementCore/AgentInterop/ToolDescriptor.swift	call to main actor-isolated static method 'jsonString' in a synchronous nonisolated context [#ActorIsolatedCall]
+1	Notch_ManagementCore/AgentInterop/ToolRuntime.swift	instance method 'lock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode
+1	Notch_ManagementCore/AgentInterop/ToolRuntime.swift	instance method 'unlock' is unavailable from asynchronous contexts; Use async-safe scoped locking instead; this is an error in the Swift 6 language mode

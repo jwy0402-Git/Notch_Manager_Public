@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dust</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="stage" class="state-Idle" aria-live="polite">
+    <section id="hud" class="hud">
+      <div class="hud-top">
+        <span id="source" class="source">system</span>
+        <span id="state" class="state">Idle</span>
+      </div>
+      <div id="count" class="count">0 active tasks</div>
+      <div id="message" class="message">Dust is ready</div>
+      <div class="hud-quota-summary" aria-label="AI quota remaining">
+        <div class="hud-quota-row">
+          <span>Claude Code</span>
+          <span class="hud-quota-values">
+            <b id="summary-claude-quota">—</b><i>5h</i>
+            <span id="summary-claude-weekly-windows" class="hud-weekly-windows">
+              <span class="hud-quota-chip"><b id="summary-claude-quota-weekly">—</b><i>All</i></span>
+            </span>
+          </span>
+        </div>
+        <div class="hud-quota-row">
+          <span>Codex</span>
+          <span class="hud-quota-values">
+            <b id="summary-codex-quota">—</b><i>5h</i>
+            <span id="summary-codex-weekly-windows" class="hud-weekly-windows">
+              <span class="hud-quota-chip"><b id="summary-codex-quota-weekly">—</b><i>All</i></span>
+            </span>
+          </span>
+        </div>
+      </div>
+      <div id="events" class="events"></div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+
+    <section class="avatar-wrap" aria-label="Dust desktop avatar">
+      <button id="avatar" class="avatar" type="button" aria-label="Dust Idle — 클릭하면 대시보드">
+        <div class="aura"></div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="body">
+          <span class="eye eye-left"></span>
+          <span class="eye eye-right"></span>
+          <span class="mouth"></span>
+        </div>
+        <img id="avatar-sprite" class="avatar-sprite" alt="" draggable="false">
+        <span id="avatar-badge" class="avatar-badge" aria-hidden="true" hidden></span>
+      </button>
+    </section>
+
+    <section id="dashboard" class="dashboard" aria-label="Dust dashboard" hidden>
+      <header class="dash-header">
+        <span class="dash-dot"></span>
+        <span id="dash-state" class="dash-state">Idle</span>
+        <button id="dash-close" class="dash-close" type="button" aria-label="대시보드 닫기">×</button>
+      </header>
+
+      <nav class="dust-tabs" aria-label="Dust workspace">
+        <button class="dust-tab active" type="button" data-view="home">Home</button>
+        <button class="dust-tab" type="button" data-view="capture">Capture</button>
+        <button class="dust-tab" type="button" data-view="inbox">Inbox</button>
+        <button class="dust-tab" type="button" data-view="queue">Queue</button>
+        <button class="dust-tab" type="button" data-view="diagnostics">Ops</button>
+        <button class="dust-tab" type="button" data-view="settings">Settings</button>
+      </nav>
+
+      <section id="view-home" class="dust-view">
+        <div id="attention-card" class="attention-card priority-Informational">
+          <div class="attention-priority" id="attention-priority">Informational</div>
+          <div class="attention-title" id="attention-title">Nothing urgent.</div>
+          <div class="attention-desc" id="attention-desc">No approvals, failures, or queued work need attention right now.</div>
+        </div>
+        <div class="home-metrics">
+          <button id="metric-inbox" class="metric" type="button">
+            <span id="metric-inbox-count">0</span>
+            <b>Inbox</b>
+          </button>
+          <button id="metric-queue" class="metric" type="button">
+            <span id="metric-queue-count">0</span>
+            <b>Queue</b>
+          </button>
+        </div>
+        <div class="ai-usage-grid" aria-label="AI usage">
+          <div class="ai-usage-card" data-tool="claude">
+            <div class="usage-head"><span>Claude</span><b id="usage-claude-state">Waiting</b></div>
+            <div class="usage-row"><span>5h used</span><b id="usage-claude-used">—</b></div>
+            <div class="usage-row"><span>5h remaining</span><b id="usage-claude-remaining">Unavailable</b></div>
+            <div class="usage-row"><span>5h reset</span><b id="usage-claude-reset">Unavailable</b></div>
+            <div id="usage-claude-weekly-windows" class="usage-weekly-list">
+              <div class="usage-row"><span>All models</span><b id="usage-claude-weekly">—</b></div>
+            </div>
+            <div id="usage-claude-sessions" class="usage-sessions" aria-label="Claude sessions"></div>
+          </div>
+          <div class="ai-usage-card" data-tool="codex">
+            <div class="usage-head"><span>Codex</span><b id="usage-codex-state">Waiting</b></div>
+            <div class="usage-row"><span>5h used</span><b id="usage-codex-used">—</b></div>
+            <div class="usage-row"><span>5h remaining</span><b id="usage-codex-remaining">Unavailable</b></div>
+            <div class="usage-row"><span>5h reset</span><b id="usage-codex-reset">Unavailable</b></div>
+            <div id="usage-codex-weekly-windows" class="usage-weekly-list">
+              <div class="usage-row"><span>All models</span><b id="usage-codex-weekly">—</b></div>
+            </div>
+            <div id="usage-codex-sessions" class="usage-sessions" aria-label="Codex sessions"></div>
+          </div>
+        </div>
+        <div class="primary-actions">
+          <button id="action-go-there" class="qa primary" type="button">Go There</button>
+          <button id="action-capture" class="qa primary" type="button">Capture Idea</button>
+        </div>
+      </section>
+
+      <section id="view-capture" class="dust-view" hidden>
+        <div class="dash-title">Idea Capture</div>
+        <textarea id="idea-text" class="idea-text" placeholder="Capture an idea..."></textarea>
+        <div class="capture-row">
+          <button id="idea-clipboard" class="qa" type="button">Use Clipboard</button>
+          <span class="voice-placeholder">Voice support placeholder</span>
+        </div>
+        <div class="quick-actions">
+          <button class="qa" type="button" data-idea="save">Save</button>
+          <button class="qa" type="button" data-idea="queue">Add To Queue</button>
+          <button class="qa" type="button" data-idea="send_to_claude">Send To Claude Code</button>
+          <button class="qa" type="button" data-idea="send_to_codex">Send To Codex</button>
+          <button class="qa" type="button" data-idea="copy_prompt">Copy Prompt</button>
+        </div>
+        <div class="dash-title">Idea Cards</div>
+        <div id="idea-list" class="idea-list"></div>
+      </section>
+
+      <section id="view-inbox" class="dust-view" hidden>
+        <div class="dash-title">Action Inbox</div>
+        <div id="inbox-list" class="workflow-list"></div>
+      </section>
+
+      <section id="view-queue" class="dust-view" hidden>
+        <div class="dash-title">Handoff Queue</div>
+        <div id="queue-list" class="workflow-list"></div>
+      </section>
+
+      <section id="view-diagnostics" class="dust-view diagnostics-panel" hidden>
+        <div class="dash-title">Operations</div>
+        <div id="dash-count" class="dash-count">0 active tasks</div>
+
+        <div class="dash-section">
+          <div class="dash-title">Latest Event</div>
+          <div class="latest-event">
+            <div class="latest-head"><span id="ev-source" class="ev-src">—</span><span id="ev-time" class="ev-time">—</span></div>
+            <div id="ev-message" class="ev-message">—</div>
+          </div>
+        </div>
+
+        <div class="dash-section">
+          <div class="dash-title">Observer Health</div>
+          <div id="observers" class="observers"></div>
+        </div>
+
+        <div class="dash-section">
+          <div class="dash-title">Dust Runtime Stats</div>
+          <div class="stats-grid">
+            <div class="stat-row"><span class="ev-lbl">Memory</span><span id="stat-memory" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">CPU</span><span id="stat-cpu" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Observers</span><span id="stat-observers" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Active Tasks</span><span id="stat-active-tasks" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Bubbles</span><span id="stat-bubbles" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Timeline</span><span id="stat-timeline" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Event Cache</span><span id="stat-event-cache" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Threshold</span><span id="stat-threshold" class="ev-val">—</span></div>
+            <div class="stat-row"><span class="ev-lbl">Source</span><span id="stat-memory-source" class="ev-val">—</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings -->
+      <section id="view-settings" class="dust-view" hidden>
+        <div id="dash-settings" class="dash-section" hidden>
+          <div class="dash-title">Settings · Avatar</div>
+          <div class="settings-grid">
+            <label class="setting-row">
+              <span>Avatar Theme</span>
+              <select id="setting-avatar-theme">
+                <option value="dust-v3">Dust v3</option>
+                <option value="dust-3d">Dust 3D</option>
+                <option value="dust-pixel">Dust Pixel</option>
+              </select>
+            </label>
+            <!-- Particle renderer hidden; canvas is always preferred, CSS is silent fallback -->
+            <label class="setting-row" hidden>
+              <span>Particle Renderer</span>
+              <select id="setting-dust-v3-renderer">
+                <option value="canvas">Canvas (procedural)</option>
+                <option value="css">CSS (fallback)</option>
+              </select>
+            </label>
+
+            <!-- Dust v3 cognition controls -->
+            <div class="setting-row v3-ctrl-row">
+              <span>Cognition Mode</span>
+              <div class="v3-mode-group">
+                <button class="v3-mode-btn" id="v3-mode-idle"      data-mode="idle"      type="button">idle</button>
+                <button class="v3-mode-btn" id="v3-mode-thinking"  data-mode="thinking"  type="button">thinking</button>
+                <button class="v3-mode-btn" id="v3-mode-executing" data-mode="executing" type="button">executing</button>
+              </div>
+            </div>
+            <label class="setting-row">
+              <span>Particles <b id="v3-particle-val">100</b></span>
+              <input type="range" id="setting-v3-particles" min="0" max="200" value="100">
+            </label>
+            <label class="setting-row">
+              <span>Wave <b id="v3-wave-val">50</b></span>
+              <input type="range" id="setting-v3-wave" min="0" max="100" value="50">
+            </label>
+            <label class="setting-row">
+              <span>Nebula Haze <b id="v3-haze-val">50</b></span>
+              <input type="range" id="setting-v3-haze" min="0" max="100" value="50">
+            </label>
+
+            <label class="setting-row">
+              <span>Animation Preset</span>
+              <select id="setting-avatar-preset">
+                <option value="default">Default</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span>Animation Speed</span>
+              <select id="setting-avatar-speed">
+                <option value="slow">Slow</option>
+                <option value="normal">Normal</option>
+                <option value="fast">Fast</option>
+              </select>
+            </label>
+            <label class="setting-row">
+              <span>Scale</span>
+              <select id="setting-avatar-scale">
+                <option value="small">Small</option>
+                <option value="medium">Medium</option>
+                <option value="large">Large</option>
+              </select>
+            </label>
+          </div>
+          <div class="quick-actions">
+            <button class="qa" id="avatar-reset" type="button">Reset Avatar Settings</button>
+            <button class="qa" id="dust-menu-open" type="button">Dust Menu…</button>
+          </div>
+
+        <div class="dash-title">Settings · Presence</div>
+        <div class="settings-grid">
+          <label class="setting-row">
+            <span>Inactive Window Behavior</span>
+            <select id="setting-inactive-behavior">
+              <option value="normal">Normal</option>
+              <option value="compact">Compact</option>
+              <option value="translucent">Translucent</option>
+              <option value="compact-translucent">Compact + Translucent</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Active Opacity <b id="setting-active-opacity-value">100%</b></span>
+            <input id="setting-active-opacity" type="range" min="0.25" max="1" step="0.05" value="1">
+          </label>
+          <label class="setting-row">
+            <span>Inactive Opacity <b id="setting-inactive-opacity-value">62%</b></span>
+            <input id="setting-inactive-opacity" type="range" min="0.25" max="1" step="0.05" value="0.62">
+          </label>
+          <label class="setting-row">
+            <span>Compact Scale <b id="setting-compact-scale-value">78%</b></span>
+            <input id="setting-compact-scale" type="range" min="0.55" max="1" step="0.05" value="0.78">
+          </label>
+        </div>
+
+        <div class="dash-title">Settings · Dashboard</div>
+        <div class="settings-grid">
+          <label class="setting-row">
+            <span>Dashboard Behavior</span>
+            <select id="setting-dashboard-mode">
+              <option value="manual">Manual Only</option>
+              <option value="important">Auto Open On Important Event</option>
+              <option value="warning-error">Auto Open On Warning/Error</option>
+              <option value="always">Always Expanded</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Auto-Collapse Timeout</span>
+            <input id="setting-collapse-timeout" type="number" min="2" max="30" step="1" value="6">
+          </label>
+          <label class="setting-row">
+            <span>Event Threshold</span>
+            <select id="setting-event-threshold">
+              <option value="important">Important</option>
+              <option value="warning">Warning</option>
+              <option value="error">Error</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="dash-title">Settings · AI Usage Fallback</div>
+        <div class="settings-grid">
+          <label class="setting-row">
+            <span>Claude Manual Remaining %</span>
+            <input id="setting-claude-remaining" type="number" min="0" max="100" step="1" placeholder="e.g. 65">
+          </label>
+          <label class="setting-row">
+            <span>Claude Manual Reset In Hours</span>
+            <input id="setting-claude-reset-hours" type="number" min="0" max="168" step="0.25" placeholder="e.g. 4">
+          </label>
+          <label class="setting-row">
+            <span>Codex Manual Remaining %</span>
+            <input id="setting-codex-remaining" type="number" min="0" max="100" step="1" placeholder="e.g. 65">
+          </label>
+          <label class="setting-row">
+            <span>Codex Manual Reset In Hours</span>
+            <input id="setting-codex-reset-hours" type="number" min="0" max="168" step="0.25" placeholder="e.g. 4">
+          </label>
+        </div>
+
+        <div class="dash-title">Settings · Idea Distillation</div>
+        <div class="settings-grid">
+          <label class="setting-check">
+            <input id="setting-classification-enabled" type="checkbox" checked>
+            <span>Enable AI Classification</span>
+          </label>
+          <label class="setting-check">
+            <input id="setting-auto-classification" type="checkbox" checked>
+            <span>Auto Classification</span>
+          </label>
+          <label class="setting-check">
+            <input id="setting-learning-mode" type="checkbox" checked>
+            <span>Learning Mode</span>
+          </label>
+          <label class="setting-row">
+            <span>Provider</span>
+            <select id="setting-idea-provider">
+              <option value="auto">Auto / Rules</option>
+              <option value="ollama">Ollama</option>
+              <option value="lmstudio">LM Studio</option>
+              <option value="openai-compatible">OpenAI-compatible</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Model</span>
+            <select id="setting-idea-model">
+              <option value="">Rules fallback</option>
+            </select>
+          </label>
+          <label class="setting-row">
+            <span>Custom Endpoint</span>
+            <input id="setting-idea-endpoint" type="text" placeholder="http://127.0.0.1:1234/v1">
+          </label>
+        </div>
+        <div class="model-status">
+          <div><span class="ev-lbl">Provider</span><span id="model-provider" class="ev-val">rules</span></div>
+          <div><span class="ev-lbl">Current Model</span><span id="model-current" class="ev-val">Rules fallback</span></div>
+          <div><span class="ev-lbl">Available Models</span><span id="model-count" class="ev-val">0</span></div>
+          <div><span class="ev-lbl">Status</span><span id="model-status" class="ev-val">unknown</span></div>
+        </div>
+        <div class="quick-actions">
+          <button class="qa" id="models-refresh" type="button">Discover Models</button>
+          <button class="qa" id="ideas-reprocess" type="button">Reprocess Existing Ideas</button>
+        </div>
+
+        <div class="dash-title">Settings · Claude Code Hook</div>
+        <div class="hook-grid">
+          <div class="hook-row"><span class="ev-lbl">Hook Required</span><span id="hook-required" class="ev-val">—</span></div>
+          <div class="hook-row"><span class="ev-lbl">Hook Installed</span><span id="hook-installed" class="ev-val">—</span></div>
+          <div class="hook-row"><span class="ev-lbl">Hook Active</span><span id="hook-active" class="ev-val">—</span></div>
+          <div class="hook-row"><span class="ev-lbl">Last Event</span><span id="hook-last" class="ev-val">—</span></div>
+        </div>
+        <div class="quick-actions">
+          <button class="qa" id="hook-install" type="button">Install Claude Hook</button>
+          <button class="qa" id="hook-uninstall" type="button">Uninstall</button>
+        </div>
+      </div>
+      </section>
+
+      <div id="qa-note" class="qa-note" role="status" hidden></div>
+    </section>
+
+    <section id="bubbles" class="bubbles" aria-live="assertive"></section>
+  </main>
+  <script src="./sprite.js"></script>
+  <script src="./theme.js"></script>
+  <script src="./dust-v3-state-profile.js"></script>
+  <script src="./dust-v3-field-model.js"></script>
+  <script src="./quota-view-model.js"></script>
+  <script src="./visual-runtime.js"></script>
+  <script src="./renderer.js"></script>
+</body>
+</html>

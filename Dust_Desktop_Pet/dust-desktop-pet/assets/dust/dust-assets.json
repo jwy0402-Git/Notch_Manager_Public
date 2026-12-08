@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "frameSize": {
+    "width": 512,
+    "height": 512
+  },
+  "base": {
+    "master": {
+      "frames": [
+        "base/master/frame-000.png"
+      ],
+      "ready": true
+    }
+  },
+  "overlays": {
+    "blink": {
+      "frames": [
+        "overlays/blink/frame-000.png",
+        "overlays/blink/frame-001.png",
+        "overlays/blink/frame-002.png",
+        "overlays/blink/frame-003.png"
+      ],
+      "fps": 8,
+      "loop": "once",
+      "global": true,
+      "ready": true
+    },
+    "eyes": {
+      "reserved": true,
+      "frames": [],
+      "ready": false
+    }
+  },
+  "states": {
+    "idle": {
+      "compose": {
+        "base": "master",
+        "overlays": [
+          "blink"
+        ]
+      },
+      "fps": 0,
+      "loop": "static",
+      "fallback": null,
+      "ready": true
+    },
+    "thinking": {
+      "frames": [
+        "states/thinking/frame-000.png",
+        "states/thinking/frame-001.png",
+        "states/thinking/frame-002.png",
+        "states/thinking/frame-003.png",
+        "states/thinking/frame-004.png",
+        "states/thinking/frame-005.png"
+      ],
+      "fps": 6,
+      "loop": "loop",
+      "fallback": "idle",
+      "ready": true
+    },
+    "working": {
+      "frames": [
+        "states/working/frame-000.png",
+        "states/working/frame-001.png",
+        "states/working/frame-002.png",
+        "states/working/frame-003.png",
+        "states/working/frame-004.png"
+      ],
+      "fps": 8,
+      "loop": "loop",
+      "fallback": "idle",
+      "ready": true
+    },
+    "waiting": {
+      "frames": [
+        "states/waiting/frame-000.png",
+        "states/waiting/frame-001.png",
+        "states/waiting/frame-002.png",
+        "states/waiting/frame-003.png"
+      ],
+      "fps": 4,
+      "loop": "loop",
+      "fallback": "idle",
+      "ready": true
+    },
+    "success": {
+      "frames": [
+        "states/success/frame-000.png",
+        "states/success/frame-001.png",
+        "states/success/frame-002.png",
+        "states/success/frame-003.png",
+        "states/success/frame-004.png"
+      ],
+      "fps": 8,
+      "loop": "once",
+      "fallback": "idle",
+      "ready": true
+    },
+    "error": {
+      "frames": [
+        "states/error/frame-000.png",
+        "states/error/frame-001.png",
+        "states/error/frame-002.png",
+        "states/error/frame-003.png",
+        "states/error/frame-004.png"
+      ],
+      "fps": 6,
+      "loop": "loop",
+      "fallback": "idle",
+      "ready": true
+    },
+    "blink": {
+      "ref": "overlays/blink",
+      "fallback": "idle",
+      "ready": true
+    }
+  }
+}

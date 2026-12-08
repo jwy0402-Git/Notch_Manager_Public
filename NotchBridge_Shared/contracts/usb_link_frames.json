@@ -1,0 +1,95 @@
+{
+  "version": 1,
+  "note": "NotchBridge USB link framing v1. Preface is sent once by each side, then frames: type(u8) stream(u32 BE) length(u32 BE) payload. Max payload 16384.",
+  "preface": "4e42555342310a",
+  "maxPayload": 16384,
+  "initialWindow": 262144,
+  "types": {
+    "hello": 1,
+    "open": 2,
+    "data": 3,
+    "close": 4,
+    "reset": 5,
+    "ping": 6,
+    "pong": 7,
+    "window": 8
+  },
+  "frames": [
+    {
+      "name": "hello",
+      "type": 1,
+      "stream": 0,
+      "payloadHex": "7b22616c696173223a224d6163426f6f6b2050726f222c2266696e6765727072696e74223a2241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142222c22706c6174666f726d223a226d61636f73222c22736572766572506f7274223a35333331372c2276657273696f6e223a317d",
+      "hex": "01000000000000009a7b22616c696173223a224d6163426f6f6b2050726f222c2266696e6765727072696e74223a2241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142414241424142222c22706c6174666f726d223a226d61636f73222c22736572766572506f7274223a35333331372c2276657273696f6e223a317d"
+    },
+    {
+      "name": "open_host_stream_1",
+      "type": 2,
+      "stream": 1,
+      "payloadHex": "",
+      "hex": "020000000100000000"
+    },
+    {
+      "name": "open_accessory_stream_2",
+      "type": 2,
+      "stream": 2,
+      "payloadHex": "",
+      "hex": "020000000200000000"
+    },
+    {
+      "name": "data",
+      "type": 3,
+      "stream": 1,
+      "payloadHex": "ed959ceab88020646174610d0a",
+      "hex": "03000000010000000ded959ceab88020646174610d0a"
+    },
+    {
+      "name": "close",
+      "type": 4,
+      "stream": 1,
+      "payloadHex": "",
+      "hex": "040000000100000000"
+    },
+    {
+      "name": "reset",
+      "type": 5,
+      "stream": 7,
+      "payloadHex": "",
+      "hex": "050000000700000000"
+    },
+    {
+      "name": "ping",
+      "type": 6,
+      "stream": 0,
+      "payloadHex": "0102030405060708",
+      "hex": "0600000000000000080102030405060708"
+    },
+    {
+      "name": "pong",
+      "type": 7,
+      "stream": 0,
+      "payloadHex": "0102030405060708",
+      "hex": "0700000000000000080102030405060708"
+    },
+    {
+      "name": "window_65536",
+      "type": 8,
+      "stream": 3,
+      "payloadHex": "00010000",
+      "hex": "08000000030000000400010000"
+    }
+  ],
+  "sync": {
+    "description": "다중화기를 올리기 전에 통로를 맞춘다 — 이전 연결이 남긴 바이트를 버린다. 다중화기가 프레임이 아닌 바이트를 만나면 끊고 다시 맞춘다.",
+    "sync": "NBSYNC1\\n + nonce(16)",
+    "ack": "NBSACK1\\n + peer nonce(16)",
+    "nonceLength": 16,
+    "rules": [
+      "시작하면 SYNC를 보낸다",
+      "처음 보는 난수의 SYNC를 받으면 내 SYNC를 다시 보내고 그 난수로 ACK를 보낸다",
+      "같은 난수의 SYNC는 무시한다",
+      "내 난수의 ACK를 받으면 끝 — 그 뒤부터 서문(NBUSB1\\n)과 프레임",
+      "그 전의 바이트는 모두 버린다"
+    ]
+  }
+}

@@ -1,0 +1,50 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1B2130"/>
+      <stop offset="55%" stop-color="#0B0E16"/>
+      <stop offset="100%" stop-color="#040509"/>
+    </linearGradient>
+    <linearGradient id="topSheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="voiceGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5AC8FA"/>
+      <stop offset="50%" stop-color="#8A5CF6"/>
+      <stop offset="100%" stop-color="#F45CC6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="14%" r="55%">
+      <stop offset="0%" stop-color="#8A5CF6" stop-opacity="0.50"/>
+      <stop offset="55%" stop-color="#5AC8FA" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#5AC8FA" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="squircleClip">
+      <rect x="100" y="100" width="824" height="824" rx="185"/>
+    </clipPath>
+  </defs>
+
+  <!-- macOS squircle background -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bgGrad)"/>
+
+  <g clip-path="url(#squircleClip)">
+  <!-- ambient glow anchored to the notch (voice-triggered activation) -->
+  <ellipse cx="512" cy="290" rx="380" ry="330" fill="url(#glow)"/>
+
+  <!-- soundwave ripples emanating downward from the notch -->
+  <path d="M 362 232 A 150 150 0 0 0 662 232" fill="none" stroke="url(#voiceGrad)" stroke-width="17" stroke-linecap="round" opacity="0.92"/>
+  <path d="M 302 232 A 210 210 0 0 0 722 232" fill="none" stroke="url(#voiceGrad)" stroke-width="13" stroke-linecap="round" opacity="0.55"/>
+  <path d="M 242 232 A 270 270 0 0 0 782 232" fill="none" stroke="url(#voiceGrad)" stroke-width="9" stroke-linecap="round" opacity="0.28"/>
+
+  <!-- the notch: the app's central identity -->
+  <rect x="382" y="150" width="260" height="92" rx="46" fill="#000000"/>
+  <rect x="382" y="150" width="260" height="92" rx="46" fill="none" stroke="url(#voiceGrad)" stroke-width="3" opacity="0.65"/>
+
+  <!-- camera dot detail for authenticity -->
+  <circle cx="560" cy="196" r="9" fill="#12141B"/>
+  <circle cx="560" cy="196" r="9" fill="none" stroke="#2E323D" stroke-width="1.5"/>
+  </g>
+
+  <!-- top sheen for depth -->
+  <rect x="100" y="100" width="824" height="824" rx="185" fill="url(#topSheen)"/>
+</svg>

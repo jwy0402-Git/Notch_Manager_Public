@@ -1,0 +1,37 @@
+[package]
+name = "nb-remote"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "NotchBridge Native Remote Connectivity client: sealed signaling, SPAKE2 pairing, WebRTC P2P/TURN tunnel to the local LocalSend port"
+
+[dependencies]
+nb-signal-proto = { path = "../nb-signal-proto" }
+anyhow.workspace = true
+async-trait.workspace = true
+base64.workspace = true
+bytes.workspace = true
+futures.workspace = true
+hex.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+log.workspace = true
+rand.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-tungstenite.workspace = true
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+rustls-native-certs = "0.8"
+webpki-roots = "0.26"
+chacha20poly1305 = "0.10"
+spake2 = "0.4"
+webrtc = "0.21"
+
+[dev-dependencies]
+notchbridge-relay = { path = "../../NotchBridge_Relay" }
+webrtc-util = "0.17"
+env_logger = "0.11"

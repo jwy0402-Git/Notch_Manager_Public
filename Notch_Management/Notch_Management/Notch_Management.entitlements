@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- App Sandbox 비활성화 (직배포 유틸리티 앱 — 시스템 제어 기능과 양립 불가) -->
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+
+    <!-- Hardened Runtime — 카메라 (미러 기능) -->
+    <key>com.apple.security.device.camera</key>
+    <true/>
+
+    <!-- Hardened Runtime — 마이크 (TCC 다이얼로그 / AVCaptureSession) -->
+    <key>com.apple.security.device.microphone</key>
+    <true/>
+
+    <!-- Core Audio 오디오 입력 (AVAudioEngine inputNode tap에 필요) -->
+    <key>com.apple.security.device.audio-input</key>
+    <true/>
+
+    <!-- Hardened Runtime — 위치 정보 (날씨/계절 기준) -->
+    <key>com.apple.security.personal-information.location</key>
+    <true/>
+
+    <!-- Hardened Runtime — 화면 캡처 (SCStream / SCScreenshotManager) -->
+    <key>com.apple.security.screen-capture</key>
+    <true/>
+
+    <!-- Hardened Runtime — Apple Events 전송 (시스템 종료 AppleScript) -->
+    <key>com.apple.security.automation.apple-events</key>
+    <true/>
+</dict>
+</plist>

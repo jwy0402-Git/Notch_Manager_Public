@@ -1,0 +1,13 @@
+{
+  "id": "focus_mode",
+  "name": "Focus Mode",
+  "steps": [
+    { "type": "launchApp",      "bundleID": "com.apple.Safari" },
+    { "type": "wait",           "seconds": 1.5 },
+    { "type": "activateApp",    "bundleID": "com.apple.Safari" },
+    { "type": "wait",           "seconds": 0.5 },
+    { "type": "positionWindow", "bundleID": "com.apple.Safari",
+      "frame": { "x": 0, "y": 25, "width": 1280, "height": 775 } },
+    { "type": "postEvent",      "event": "commandSuccess" }
+  ]
+}
