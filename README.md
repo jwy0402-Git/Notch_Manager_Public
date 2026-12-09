@@ -28,9 +28,7 @@ behind each build are kept in [`docs/`](docs/).
 | `NotchBridge_MacHelper` | Remote-connectivity helper bundled inside the macOS app | Rust |
 | `NotchBridge_Relay` | Self-hostable signaling + STUN + TURN server (no default server) | Rust |
 | `docs/` | Architecture, protocol, security model, and per-build release/test/audit reports | Markdown |
-
-QA tooling and its evidence records (screenshots, screen recordings, logs) are kept on the
-development machine and are not published here.
+| `qa/` | QA tooling and evidence records (screenshots and screen recordings stay local) | Swift, Python, shell |
 
 ---
 
@@ -175,6 +173,7 @@ certificate, TURN secret, ports).
 ├── NotchBridge_MacHelper/     helper bundled in the macOS app
 ├── NotchBridge_Relay/         signaling / STUN / TURN server
 ├── docs/                      architecture, protocol, security, per-build reports
+├── qa/                        QA tooling and evidence
 ├── Cargo.toml                 Rust workspace
 ├── make_app.sh                development build / install / launch script
 └── make_app.command           the same script for Finder double-click (--run)
@@ -204,7 +203,7 @@ behaviour is easy to find.
 - Pre-1.0, developed in build-numbered steps (`v0.1.4_B2` is the current build)
 - Some features are still marked as not verified on real hardware in `RELEASES.md` — those notes are
   kept as they are written rather than cleaned up
-- Release artifacts (`dist/`), signing material, and QA tooling and screen recordings are
+- Release artifacts (`dist/`), signing material, and QA screen recordings are
   intentionally not in this repository
 
 ## License
