@@ -298,10 +298,19 @@ struct SmartBackupFilesystemTests {
         let strayWrites = BackupTestSupport.listAll(disk.mountURL)
         #expect(strayWrites.isEmpty, "부트 볼륨에 쓴 항목: \(strayWrites)")
 
-        // 같은 이미지를 다시 연결 → 같은 루트 id·UUID → online
+        // 같은 이미지를 다시 연결 → 같은 루트 id로 online
         let (_, reattachTime) = try FSFixture.timed { try disk.attach() }
         let check = BackupRootIdentityStore.check(destination: prepared.destination)
-        #expect(check.availability == .online && !check.volumeChanged, "\(check)")
+        // 볼륨 UUID까지 같은지는 포맷에 따라 다르다: APFS·exFAT은 유지되지만, FAT32(msdos)는 강제 분리 뒤
+        // 같은 이미지를 다시 붙이면 macOS가 보고하는 볼륨 UUID가 바뀔 수 있다(CI 러너 2026-12-08,
+        // NBFDF/NBFDB 두 이미지 모두 동일하게 재현). 제품은 그 경우 경고만 하고 진행하므로,
+        // FAT32에서는 경고 문구가 그 경우와 같은지만 본다(경고 자체는 SmartBackupVolumeTests가 따로 막는다).
+        #expect(check.availability == .online, "\(check)")
+        if format == .fat32 {
+            #expect(!check.volumeChanged || check.message == BackupRootIdentityStore.volumeChangedWarning, "\(check)")
+        } else {
+            #expect(!check.volumeChanged, "\(check)")
+        }
         #expect(BackupJournal.pending(root: root).count == 1)
         #expect(throws: BackupError.self) { try engine.run(plan, sessionID: "blocked", profile: nil) }   // 복구 전에는 막힌다
         let tempBefore = FSFixture.tempLeftovers(in: root)

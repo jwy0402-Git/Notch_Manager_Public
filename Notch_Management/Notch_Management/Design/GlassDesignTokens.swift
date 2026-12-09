@@ -180,6 +180,10 @@ struct GlassFloatingSurface<S: InsettableShape>: ViewModifier {
     func body(content: Content) -> some View {
         let isDark = colorScheme == .dark
         let tint = settings.effectiveTintColor(for: colorScheme)
+        // `Glass` 타입은 macOS 26 SDK(Xcode 26 / Swift 6.2)에만 있다. `#available`은 런타임 검사라
+        // 컴파일 게이트가 아니므로, 그 SDK가 없는 툴체인에서는 아래 분기를 아예 컴파일하지 않는다.
+        // (이 가드가 없으면 Xcode 16 CI에서 `cannot find type 'Glass' in scope`로 빌드가 죽는다.)
+        #if compiler(>=6.2)
         if #available(macOS 26.0, *), settings.allowsLiquidGlass {
             let glass: Glass = texture == .clear ? .clear : .regular
             // Shell과 같은 밀도 scrim을 유리 위·글자 아래에 깐다 — Floating 컨트롤도 불투명도를 따르고,
@@ -192,15 +196,24 @@ struct GlassFloatingSurface<S: InsettableShape>: ViewModifier {
                 .glassEffect(tint.map { glass.tint($0.opacity(0.22)) } ?? glass, in: shape)
                 .glassShadow(.floating(isDark: isDark))
         } else {
-            content
-                .background(
-                    shape
-                        .fill(settings.reduceTransparency ? GlassPalette.solidShell(isDark: isDark) : GlassPalette.floatingFill(isDark: isDark))
-                        .overlay(tint.map { shape.fill($0.opacity(texture.tintOverlayOpacity * 0.6)) })
-                        .overlay(shape.strokeBorder(GlassEdgeHighlight.gradient(isDark: isDark, intensity: 1.0), lineWidth: 0.75))
-                        .glassShadow(.floating(isDark: isDark))
-                )
+            fallbackSurface(content, isDark: isDark, tint: tint)
         }
+        #else
+        fallbackSurface(content, isDark: isDark, tint: tint)
+        #endif
+    }
+
+    /// 토큰 기반 대체 표면(광도 fill + Specular Edge + 그림자) — Liquid Glass를 쓸 수 없거나 사용자가 끈 경우.
+    /// 컴파일러 분기 양쪽에서 같은 모양을 쓰도록 한 곳에 둔다.
+    private func fallbackSurface(_ content: Content, isDark: Bool, tint: Color?) -> some View {
+        content
+            .background(
+                shape
+                    .fill(settings.reduceTransparency ? GlassPalette.solidShell(isDark: isDark) : GlassPalette.floatingFill(isDark: isDark))
+                    .overlay(tint.map { shape.fill($0.opacity(texture.tintOverlayOpacity * 0.6)) })
+                    .overlay(shape.strokeBorder(GlassEdgeHighlight.gradient(isDark: isDark, intensity: 1.0), lineWidth: 0.75))
+                    .glassShadow(.floating(isDark: isDark))
+            )
     }
 }
 

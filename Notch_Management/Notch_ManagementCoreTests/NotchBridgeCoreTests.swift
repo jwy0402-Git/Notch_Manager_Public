@@ -461,6 +461,9 @@ struct BridgeIntegrationTests {
         #expect(await waitUntil { senderDelegate.snapshot.transfers.first { $0.id == id }?.state == .completed })
         #expect(await waitUntil { receiverDelegate.files.count == 2 })
         let received = receiverDelegate.files.sorted { $0.lastPathComponent < $1.lastPathComponent }
+        // Swift Testing의 `#expect`는 비치명적이라, 실패한 뒤 배열을 인덱싱하면 프로세스가 통째로 죽는다
+        // (`Fatal error: Index out of range` → 러너 재시작 → 뒤이은 테스트까지 오탐). 여기서 이 테스트만 끝낸다.
+        try #require(received.count == 2, "수신 파일 \(received.count)개 — 2개를 기다렸지만 시간 안에 오지 않음")
         #expect(try BridgeChecksum.sha256(of: received[0]) == BridgeChecksum.sha256(of: small))
         #expect(try BridgeChecksum.sha256(of: received[1]) == BridgeChecksum.sha256(of: large))
         // 받은 파일은 선반과 따로 `<저장 폴더>/받은 파일/<오늘>/`(v0.1.3 B6).

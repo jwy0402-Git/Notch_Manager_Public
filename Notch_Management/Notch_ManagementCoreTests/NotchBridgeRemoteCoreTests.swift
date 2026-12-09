@@ -219,7 +219,9 @@ struct BridgeRemoteLoopbackTests {
         #expect(await waitFor { senderLog.snapshot.transfers.first { $0.id == id }?.state == .completed })
         #expect(senderLog.snapshot.transfers.first { $0.id == id }?.route == "remote-direct")
         #expect(await waitFor { receiverLog.files.count == 1 })
-        #expect(try BridgeChecksum.sha256(of: receiverLog.files[0]) == BridgeChecksum.sha256(of: file))
+        // 빈 배열을 인덱싱하면 프로세스가 죽어 테스트 전체가 무더기로 실패로 남는다 — `#require`로 먼저 끊는다.
+        let received = try #require(receiverLog.files.first, "수신 로그에 파일이 없다 — 시간 안에 오지 않음")
+        #expect(try BridgeChecksum.sha256(of: received) == BridgeChecksum.sha256(of: file))
         #expect(FileManager.default.fileExists(atPath: file.path), "COPY")
     }
 }

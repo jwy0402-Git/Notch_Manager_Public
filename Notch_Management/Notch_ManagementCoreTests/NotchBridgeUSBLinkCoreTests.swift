@@ -239,7 +239,9 @@ struct NotchBridgeUSBLinkCoreTests {
         #expect(await waitUntil(30) { mac.history.record(id: id)?.state == .completed })
         #expect(mac.history.record(id: id)?.route == "usb")
         #expect(await waitUntil { phoneDelegate.received.count == 1 })
-        #expect(try BridgeChecksum.sha256(of: phoneDelegate.received[0]) == BridgeChecksum.sha256(of: file))
+        // 같은 이유(빈 배열 인덱싱으로 프로세스가 죽는 것)로 `#require`로 먼저 끊는다.
+        let usbReceived = try #require(phoneDelegate.received.first, "USB로 받은 파일이 없다 — 시간 안에 오지 않음")
+        #expect(try BridgeChecksum.sha256(of: usbReceived) == BridgeChecksum.sha256(of: file))
         // 반대 방향(Galaxy → Mac)도 같은 통로로.
         guard case .success(let back) = phone.messages.send(body: "답장", to: BridgeFixtures.identityA.fingerprint) else { Issue.record("시작 실패"); return }
         #expect(await waitUntil { phone.messages.store.record(id: back)?.state == .receivedAndPersisted })
